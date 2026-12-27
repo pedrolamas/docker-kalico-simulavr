@@ -12,6 +12,17 @@ Simple Docker image running [Kalico](https://github.com/KalicoCrew/kalico/) with
 
 This repo will run a GitHub action every hour to check for new code on the default branches of the Kalico and Moonraker repositories, and creates a new Docker image if there are any modifications.
 
+> [!NOTE]
+> There is a new image, [docker-kalico-virtual-mcu](https://github.com/pedrolamas/docker-kalico-virtual-mcu), which uses a native virtual MCU instead of Simulavr. The bundled configuration uses the same pins.
+>
+> |                    | docker-kalico-simulavr                      | docker-kalico-virtual-mcu                                |
+> | ------------------ | ------------------------------------------- | -------------------------------------------------------- |
+> | MCU                | Emulated ATmega644P                         | Kalico MCU code running as a native Linux process        |
+> | Timing             | May need `SIMULAVR_PACING_RATE` adjustments | Keeps accurate time, almost no CPU usage when idle       |
+> | Heaters            | Not simulated                               | Simulated, temperatures follow the heater's duty cycle   |
+> | Endstops and probe | Not simulated                               | Simulated from axis travel, including bed mesh probing   |
+> | Other boards' pins | ATmega644P pin names only                   | Also accepts STM32 and RP2040 style pin names            |
+
 ## Usage
 
 Create and run the new container as you would normally do:
